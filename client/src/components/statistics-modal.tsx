@@ -114,7 +114,7 @@ const modalData = {
   },
   experience: {
     title: "Years of Excellence",
-    description: "Consistent high performance across technical development, project management, and leadership roles",
+    description: "Consistent high performance across project management, marketing strategy, and leadership roles",
     items: [
       {
         icon: Crown,
@@ -126,7 +126,7 @@ const modalData = {
       {
         icon: Star,
         title: "2023 - Technical Growth",
-        subtitle: "Advanced full-stack development and system architecture",
+        subtitle: "Web development skills and digital marketing expertise",
         color: "blue",
         count: "1"
       },

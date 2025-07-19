@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Mail, Linkedin, Phone, Rocket } from "lucide-react";
+import { SiFacebook } from "react-icons/si";
 
 const contactOptions = [
   {
@@ -14,6 +15,12 @@ const contactOptions = [
     title: "LinkedIn",
     subtitle: "Professional Network", 
     href: "https://linkedin.com/in/alaine-constantino"
+  },
+  {
+    icon: SiFacebook,
+    title: "Facebook",
+    subtitle: "Social Connect",
+    href: "https://facebook.com/alaine.constantino"
   },
   {
     icon: Phone,
@@ -40,7 +47,7 @@ export function ContactSection() {
         </div>
         
         {/* Contact Options */}
-        <div className="grid md:grid-cols-3 gap-6 mb-12">
+        <div className="grid md:grid-cols-4 gap-6 mb-12">
           {contactOptions.map((option, index) => (
             <Card
               key={index}

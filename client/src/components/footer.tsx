@@ -1,10 +1,11 @@
 import { Linkedin, Mail, Phone } from "lucide-react";
+import { SiFacebook } from "react-icons/si";
 
 const expertise = [
   "Executive Leadership",
   "Marketing Strategy", 
   "Sponsorship Management",
-  "Social Media Production",
+  "Web Development",
   "Academic Excellence"
 ];
 
@@ -17,6 +18,7 @@ const quickLinks = [
 
 const socialLinks = [
   { icon: Linkedin, href: "https://linkedin.com/in/alaine-constantino", color: "blue" },
+  { icon: SiFacebook, href: "https://facebook.com/alaine.constantino", color: "blue" },
   { icon: Mail, href: "mailto:contact@alaine.com", color: "purple" },
   { icon: Phone, href: "tel:+1234567890", color: "pink" }
 ];

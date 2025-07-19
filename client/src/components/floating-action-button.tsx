@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { MessageCircle, Mail, Linkedin, Phone, ChevronUp } from "lucide-react";
+import { SiFacebook } from "react-icons/si";
 
 export function FloatingActionButton() {
   const [isExpanded, setIsExpanded] = useState(false);
@@ -8,6 +9,7 @@ export function FloatingActionButton() {
   const actions = [
     { icon: Mail, label: "Email", href: "mailto:contact@alaine.com", color: "bg-purple-600" },
     { icon: Linkedin, label: "LinkedIn", href: "https://linkedin.com/in/alaine-constantino", color: "bg-blue-600" },
+    { icon: SiFacebook, label: "Facebook", href: "https://facebook.com/alaine.constantino", color: "bg-blue-800" },
     { icon: Phone, label: "Call", href: "tel:+1234567890", color: "bg-green-600" },
     { icon: ChevronUp, label: "Top", action: () => window.scrollTo({ top: 0, behavior: "smooth" }), color: "bg-gray-600" }
   ];

@@ -33,8 +33,8 @@ export function HeroSection() {
                 <span className="text-gray-900 dark:text-white">D. Constantino</span>
               </h1>
               <div className="mt-6 space-y-2 text-xl text-gray-600 dark:text-gray-300">
-                <p className="font-medium">Full-Stack Developer & Project Manager</p>
-                <p className="font-medium">Marketing Strategist & Research Expert</p>
+                <p className="font-medium">Project Manager & Marketing Strategist</p>
+                <p className="font-medium">Web Developer & Research Expert</p>
                 <p className="text-lg text-purple-600 dark:text-purple-400 font-semibold">
                   Ready for IT Industry & Marketing Opportunities
                 </p>

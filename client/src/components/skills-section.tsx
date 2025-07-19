@@ -23,11 +23,11 @@ import {
 
 const technicalSkills = [
   { name: "HTML/CSS", percentage: 92, icon: Code, color: "orange" },
-  { name: "React/JavaScript", percentage: 85, icon: Code, color: "blue" },
-  { name: "PHP/Backend", percentage: 88, icon: Code, color: "purple" },
-  { name: "Angular Framework", percentage: 88, icon: Code, color: "red" },
-  { name: "Android Development", percentage: 75, icon: Smartphone, color: "green" },
-  { name: "Database Management", percentage: 80, icon: Database, color: "indigo" }
+  { name: "JavaScript", percentage: 80, icon: Code, color: "blue" },
+  { name: "Web Development", percentage: 85, icon: Code, color: "purple" },
+  { name: "WordPress/CMS", percentage: 88, icon: Code, color: "red" },
+  { name: "Digital Tools", percentage: 90, icon: Smartphone, color: "green" },
+  { name: "Basic Programming", percentage: 75, icon: Database, color: "indigo" }
 ];
 
 const creativeSkills = [
