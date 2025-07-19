@@ -21,9 +21,21 @@ export function HeroSection() {
           </Badge>
         </div>
         
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Left Column - Content */}
-          <div className="space-y-8 animate-slide-up">
+        <div className="text-center space-y-8 animate-slide-up">
+          {/* Profile Image */}
+          <div className="flex justify-center animate-scale-in mb-8">
+            <div className="relative">
+              <div className="absolute inset-0 bg-gradient-to-r from-purple-400 to-pink-400 rounded-3xl blur-2xl opacity-30 animate-pulse-glow"></div>
+              <img 
+                src="https://static.readdy.ai/image/ef5cf9ef41f395dd7b2d3c85d0013cb0/e4812318537183eab2154dfa4bb13dbf.jfif" 
+                alt="Alaine Nicole Constantino - Professional Portrait" 
+                className="relative w-64 h-80 lg:w-80 lg:h-96 object-cover rounded-3xl shadow-2xl border-4 border-white dark:border-gray-700 animate-float" 
+              />
+            </div>
+          </div>
+          
+          {/* Content */}
+          <div>
             <div>
               <h1 className="text-5xl lg:text-6xl font-bold leading-tight">
                 <span className="gradient-text">
@@ -42,7 +54,7 @@ export function HeroSection() {
             </div>
             
             {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button 
                 size="lg"
                 className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200"
@@ -61,7 +73,7 @@ export function HeroSection() {
             </div>
             
             {/* Statistics */}
-            <div className="grid grid-cols-3 gap-6 pt-8">
+            <div className="grid grid-cols-3 gap-6 pt-8 max-w-lg mx-auto">
               <div 
                 className="text-center cursor-pointer group transform hover:scale-110 transition-all duration-300"
                 onClick={() => setModalType("organizations")}
@@ -95,18 +107,6 @@ export function HeroSection() {
                   Years PM Experience
                 </div>
               </div>
-            </div>
-          </div>
-          
-          {/* Right Column - Profile Image */}
-          <div className="flex justify-center lg:justify-end animate-scale-in">
-            <div className="relative">
-              <div className="absolute inset-0 bg-gradient-to-r from-purple-400 to-pink-400 rounded-3xl blur-2xl opacity-30 animate-pulse-glow"></div>
-              <img 
-                src="https://static.readdy.ai/image/ef5cf9ef41f395dd7b2d3c85d0013cb0/e4812318537183eab2154dfa4bb13dbf.jfif" 
-                alt="Alaine Nicole Constantino - Professional Portrait" 
-                className="relative w-80 h-96 lg:w-96 lg:h-[480px] object-cover rounded-3xl shadow-2xl border-4 border-white dark:border-gray-700 animate-float" 
-              />
             </div>
           </div>
         </div>
