@@ -1,16 +1,18 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { MessageCircle, Mail, Linkedin, Phone, ChevronUp } from "lucide-react";
-import { SiFacebook } from "react-icons/si";
+import { SiFacebook, SiInstagram } from "react-icons/si";
 
 export function FloatingActionButton() {
   const [isExpanded, setIsExpanded] = useState(false);
 
   const actions = [
-    { icon: Mail, label: "Email", href: "mailto:contact@alaine.com", color: "bg-purple-600" },
-    { icon: Linkedin, label: "LinkedIn", href: "https://linkedin.com/in/alaine-constantino", color: "bg-blue-600" },
-    { icon: SiFacebook, label: "Facebook", href: "https://facebook.com/alaine.constantino", color: "bg-blue-800" },
-    { icon: Phone, label: "Call", href: "tel:+1234567890", color: "bg-green-600" },
+    { icon: Mail, label: "Email", href: "mailto:alaineconstantino@gmail.com", color: "bg-purple-600" },
+    { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/alaine-nicole-constantino-4004002bb/", color: "bg-blue-600" },
+    { icon: MessageCircle, label: "Messenger", href: "https://www.facebook.com/messages/e2ee/t/25856395500640877/", color: "bg-blue-500" },
+    { icon: SiInstagram, label: "Instagram", href: "https://www.instagram.com/alaineconstantino?igsh=dGZheTkxZnlnN3hh&utm_source=qr", color: "bg-pink-600" },
+    { icon: SiFacebook, label: "Facebook", href: "https://www.facebook.com/alainenicole.constantino10", color: "bg-blue-800" },
+    { icon: Phone, label: "Call", href: "tel:+639307720889", color: "bg-green-600" },
     { icon: ChevronUp, label: "Top", action: () => window.scrollTo({ top: 0, behavior: "smooth" }), color: "bg-gray-600" }
   ];
 

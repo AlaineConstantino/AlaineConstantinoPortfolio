@@ -1,5 +1,5 @@
-import { Linkedin, Mail, Phone } from "lucide-react";
-import { SiFacebook } from "react-icons/si";
+import { Linkedin, Mail, Phone, MessageCircle } from "lucide-react";
+import { SiFacebook, SiInstagram } from "react-icons/si";
 
 const expertise = [
   "Executive Leadership",
@@ -17,10 +17,12 @@ const quickLinks = [
 ];
 
 const socialLinks = [
-  { icon: Linkedin, href: "https://linkedin.com/in/alaine-constantino", color: "blue" },
-  { icon: SiFacebook, href: "https://facebook.com/alaine.constantino", color: "blue" },
-  { icon: Mail, href: "mailto:contact@alaine.com", color: "purple" },
-  { icon: Phone, href: "tel:+1234567890", color: "pink" }
+  { icon: Linkedin, href: "https://www.linkedin.com/in/alaine-nicole-constantino-4004002bb/", color: "blue" },
+  { icon: SiFacebook, href: "https://www.facebook.com/alainenicole.constantino10", color: "blue" },
+  { icon: SiInstagram, href: "https://www.instagram.com/alaineconstantino?igsh=dGZheTkxZnlnN3hh&utm_source=qr", color: "pink" },
+  { icon: MessageCircle, href: "https://www.facebook.com/messages/e2ee/t/25856395500640877/", color: "blue" },
+  { icon: Mail, href: "mailto:alaineconstantino@gmail.com", color: "purple" },
+  { icon: Phone, href: "tel:+639307720889", color: "green" }
 ];
 
 export function Footer() {
