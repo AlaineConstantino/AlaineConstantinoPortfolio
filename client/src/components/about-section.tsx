@@ -64,6 +64,15 @@ export function AboutSection() {
             </Card>
           ))}
         </div>
+        
+        {/* Scroll Down Arrow */}
+        <div className="flex justify-center mt-16">
+          <div className="animate-bounce cursor-pointer" onClick={() => document.getElementById('experience')?.scrollIntoView({ behavior: 'smooth' })}>
+            <div className="w-6 h-10 border-2 border-purple-400 dark:border-purple-300 rounded-full flex justify-center">
+              <div className="w-1 h-3 bg-purple-400 dark:bg-purple-300 rounded-full mt-2 animate-pulse"></div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

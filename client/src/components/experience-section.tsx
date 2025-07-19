@@ -55,31 +55,44 @@ export function ExperienceSection() {
           {/* Timeline Line */}
           <div className="absolute left-4 md:left-1/2 transform md:-translate-x-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-purple-400 via-pink-400 to-indigo-400"></div>
           
-          <div className="space-y-12">
+          <div className="space-y-16">
             {timeline.map((item, index) => (
-              <div key={index} className="relative flex flex-col md:flex-row items-start md:items-center">
-                <div className={`absolute left-0 md:left-1/2 transform md:-translate-x-1/2 w-8 h-8 bg-gradient-to-r ${item.gradient} rounded-full border-4 border-white dark:border-gray-900 shadow-lg animate-bounce-in`} style={{ animationDelay: `${index * 300}ms` }}></div>
+              <div key={index} className="relative">
+                {/* Timeline Circle */}
+                <div className={`absolute left-0 md:left-1/2 transform md:-translate-x-1/2 w-8 h-8 bg-gradient-to-r ${item.gradient} rounded-full border-4 border-white dark:border-gray-900 shadow-lg animate-bounce-in z-10`} style={{ animationDelay: `${index * 300}ms` }}></div>
                 
-                <div className={`ml-12 md:ml-0 ${index % 2 === 0 ? 'md:w-1/2 md:pr-8 md:text-right animate-slide-in-left' : 'md:w-1/2 md:pl-8 animate-slide-in-right'}`} style={{ animationDelay: `${index * 300 + 150}ms` }}>
-                  <Card className="bg-white dark:bg-gray-800 shadow-lg border border-gray-200 dark:border-gray-700 hover:shadow-2xl hover:scale-105 transition-all duration-500 transform">
-                    <CardContent className="p-6">
-                      <Badge className={`text-sm font-semibold text-${item.color}-600 dark:text-${item.color}-400 bg-${item.color}-100 dark:bg-${item.color}-900/50 mb-3`}>
-                        {item.period}
-                      </Badge>
-                      <h3 className="text-2xl font-bold mb-2 text-gray-900 dark:text-white">
-                        {item.title}
-                      </h3>
-                      <p className={`text-${item.color}-600 dark:text-${item.color}-400 font-semibold mb-3`}>
-                        {item.company}
-                      </p>
-                      <p className="text-gray-600 dark:text-gray-300">
-                        {item.description}
-                      </p>
-                    </CardContent>
-                  </Card>
+                {/* Content Container */}
+                <div className={`flex ${index % 2 === 0 ? 'md:justify-start' : 'md:justify-end'}`}>
+                  <div className={`ml-12 md:ml-0 w-full ${index % 2 === 0 ? 'md:w-5/12 md:pr-8' : 'md:w-5/12 md:pl-8'} animate-slide-in-${index % 2 === 0 ? 'left' : 'right'}`} style={{ animationDelay: `${index * 300 + 150}ms` }}>
+                    <Card className="bg-white dark:bg-gray-800 shadow-lg border border-gray-200 dark:border-gray-700 hover:shadow-2xl hover:scale-105 transition-all duration-500 transform">
+                      <CardContent className="p-6">
+                        <Badge className={`inline-flex text-sm font-semibold text-white bg-gradient-to-r ${item.gradient} mb-3`}>
+                          {item.period}
+                        </Badge>
+                        <h3 className="text-xl font-bold mb-2 text-gray-900 dark:text-white">
+                          {item.title}
+                        </h3>
+                        <p className={`text-gray-700 dark:text-gray-300 font-semibold mb-3`}>
+                          {item.company}
+                        </p>
+                        <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
+                          {item.description}
+                        </p>
+                      </CardContent>
+                    </Card>
+                  </div>
                 </div>
               </div>
             ))}
+          </div>
+          
+          {/* Scroll Down Arrow */}
+          <div className="flex justify-center mt-16">
+            <div className="animate-bounce cursor-pointer" onClick={() => document.getElementById('skills')?.scrollIntoView({ behavior: 'smooth' })}>
+              <div className="w-6 h-10 border-2 border-purple-400 dark:border-purple-300 rounded-full flex justify-center">
+                <div className="w-1 h-3 bg-purple-400 dark:bg-purple-300 rounded-full mt-2 animate-pulse"></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
