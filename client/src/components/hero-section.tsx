@@ -1,8 +1,12 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Download, Handshake } from "lucide-react";
+import { StatisticsModal } from "@/components/statistics-modal";
 
 export function HeroSection() {
+  const [modalType, setModalType] = useState<"projects" | "organizations" | "leadership" | "experience" | null>(null);
+
   return (
     <section className="pt-16 min-h-screen gradient-bg relative overflow-hidden">
       {/* Background decoration */}
@@ -58,27 +62,36 @@ export function HeroSection() {
             
             {/* Statistics */}
             <div className="grid grid-cols-3 gap-6 pt-8">
-              <div className="text-center">
-                <div className="text-3xl lg:text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+              <div 
+                className="text-center cursor-pointer group transform hover:scale-110 transition-all duration-300"
+                onClick={() => setModalType("organizations")}
+              >
+                <div className="text-3xl lg:text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent group-hover:from-blue-500 group-hover:to-purple-500 transition-all duration-300">
                   15+
                 </div>
-                <div className="text-sm text-gray-600 dark:text-gray-400 font-medium">
+                <div className="text-sm text-gray-600 dark:text-gray-400 font-medium group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
                   Organizations
                 </div>
               </div>
-              <div className="text-center">
-                <div className="text-3xl lg:text-4xl font-bold bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
+              <div 
+                className="text-center cursor-pointer group transform hover:scale-110 transition-all duration-300"
+                onClick={() => setModalType("projects")}
+              >
+                <div className="text-3xl lg:text-4xl font-bold bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent group-hover:from-pink-500 group-hover:to-purple-500 transition-all duration-300">
                   20+
                 </div>
-                <div className="text-sm text-gray-600 dark:text-gray-400 font-medium">
+                <div className="text-sm text-gray-600 dark:text-gray-400 font-medium group-hover:text-pink-600 dark:group-hover:text-pink-400 transition-colors">
                   Projects & Awards
                 </div>
               </div>
-              <div className="text-center">
-                <div className="text-3xl lg:text-4xl font-bold bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent">
+              <div 
+                className="text-center cursor-pointer group transform hover:scale-110 transition-all duration-300"
+                onClick={() => setModalType("experience")}
+              >
+                <div className="text-3xl lg:text-4xl font-bold bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent group-hover:from-purple-500 group-hover:to-indigo-500 transition-all duration-300">
                   4
                 </div>
-                <div className="text-sm text-gray-600 dark:text-gray-400 font-medium">
+                <div className="text-sm text-gray-600 dark:text-gray-400 font-medium group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
                   Years PM Experience
                 </div>
               </div>
@@ -88,16 +101,25 @@ export function HeroSection() {
           {/* Right Column - Profile Image */}
           <div className="flex justify-center lg:justify-end animate-scale-in">
             <div className="relative">
-              <div className="absolute inset-0 bg-gradient-to-r from-purple-400 to-pink-400 rounded-3xl blur-2xl opacity-30 animate-pulse"></div>
+              <div className="absolute inset-0 bg-gradient-to-r from-purple-400 to-pink-400 rounded-3xl blur-2xl opacity-30 animate-pulse-glow"></div>
               <img 
                 src="https://static.readdy.ai/image/ef5cf9ef41f395dd7b2d3c85d0013cb0/e4812318537183eab2154dfa4bb13dbf.jfif" 
                 alt="Alaine Nicole Constantino - Professional Portrait" 
-                className="relative w-80 h-96 lg:w-96 lg:h-[480px] object-cover rounded-3xl shadow-2xl border-4 border-white dark:border-gray-700" 
+                className="relative w-80 h-96 lg:w-96 lg:h-[480px] object-cover rounded-3xl shadow-2xl border-4 border-white dark:border-gray-700 animate-float" 
               />
             </div>
           </div>
         </div>
       </div>
+      
+      {/* Statistics Modal */}
+      {modalType && (
+        <StatisticsModal 
+          isOpen={!!modalType} 
+          onClose={() => setModalType(null)} 
+          type={modalType} 
+        />
+      )}
     </section>
   );
 }

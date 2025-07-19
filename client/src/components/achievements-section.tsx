@@ -58,7 +58,8 @@ export function AchievementsSection() {
           {academicRecords.map((record, index) => (
             <Card
               key={index}
-              className={`bg-white dark:bg-gray-800 p-8 shadow-lg border border-${record.color}-100 dark:border-${record.color}-800 hover:shadow-xl transition-shadow`}
+              className={`bg-white dark:bg-gray-800 p-8 shadow-lg border border-${record.color}-100 dark:border-${record.color}-800 hover:shadow-2xl hover:scale-105 transition-all duration-500 transform animate-bounce-in`}
+              style={{ animationDelay: `${index * 200}ms` }}
             >
               <CardContent className="p-0">
                 <div className="flex items-center mb-6">

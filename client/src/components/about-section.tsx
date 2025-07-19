@@ -47,7 +47,8 @@ export function AboutSection() {
           {services.map((service, index) => (
             <Card
               key={index}
-              className={`group bg-gradient-to-br ${service.gradient} p-8 hover:shadow-xl transition-all duration-300 border ${service.borderColor} transform hover:-translate-y-2`}
+              className={`group bg-gradient-to-br ${service.gradient} p-8 hover:shadow-xl transition-all duration-500 border ${service.borderColor} transform hover:-translate-y-4 hover:rotate-1 animate-slide-up`}
+              style={{ animationDelay: `${index * 200}ms` }}
             >
               <CardContent className="p-0">
                 <div className={`w-16 h-16 bg-gradient-to-br ${service.iconGradient} rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>

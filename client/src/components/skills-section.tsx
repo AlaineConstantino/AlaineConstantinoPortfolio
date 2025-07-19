@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Progress } from "@/components/ui/progress";
 import { Card, CardContent } from "@/components/ui/card";
+import { StatisticsModal } from "@/components/statistics-modal";
 import { 
   Code, 
   Smartphone, 
@@ -100,6 +101,8 @@ function SkillBar({ skill, delay = 0 }: { skill: any; delay?: number }) {
 }
 
 export function SkillsSection() {
+  const [modalType, setModalType] = useState<"projects" | "organizations" | "leadership" | "experience" | null>(null);
+
   return (
     <section id="skills" className="py-20 bg-white dark:bg-gray-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -176,22 +179,37 @@ export function SkillsSection() {
           {metrics.map((metric, index) => (
             <Card
               key={index}
-              className={`text-center p-6 bg-gradient-to-br from-${metric.color}-50 to-${metric.color}-100 dark:from-${metric.color}-900/20 dark:to-${metric.color}-900/30 border border-${metric.color}-100 dark:border-${metric.color}-800`}
+              className={`text-center p-6 bg-gradient-to-br from-${metric.color}-50 to-${metric.color}-100 dark:from-${metric.color}-900/20 dark:to-${metric.color}-900/30 border border-${metric.color}-100 dark:border-${metric.color}-800 cursor-pointer group transform hover:scale-105 hover:shadow-xl transition-all duration-300`}
+              onClick={() => {
+                const type = metric.label.includes("Projects") ? "projects" : 
+                            metric.label.includes("Organizations") ? "organizations" :
+                            metric.label.includes("Leadership") ? "leadership" : "experience";
+                setModalType(type);
+              }}
             >
               <CardContent className="p-0">
-                <div className={`w-12 h-12 bg-gradient-to-r from-${metric.color}-500 to-${metric.color}-600 rounded-xl flex items-center justify-center mx-auto mb-3`}>
+                <div className={`w-12 h-12 bg-gradient-to-r from-${metric.color}-500 to-${metric.color}-600 rounded-xl flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform duration-300`}>
                   <metric.icon className="text-white text-xl h-6 w-6" />
                 </div>
-                <div className={`text-3xl font-bold text-${metric.color}-600 dark:text-${metric.color}-400 mb-1`}>
+                <div className={`text-3xl font-bold text-${metric.color}-600 dark:text-${metric.color}-400 mb-1 group-hover:text-${metric.color}-500 transition-colors`}>
                   {metric.value}
                 </div>
-                <div className="text-sm text-gray-600 dark:text-gray-400 font-medium">
+                <div className="text-sm text-gray-600 dark:text-gray-400 font-medium group-hover:text-gray-900 dark:group-hover:text-gray-200 transition-colors">
                   {metric.label}
                 </div>
               </CardContent>
             </Card>
           ))}
         </div>
+        
+        {/* Statistics Modal */}
+        {modalType && (
+          <StatisticsModal 
+            isOpen={!!modalType} 
+            onClose={() => setModalType(null)} 
+            type={modalType} 
+          />
+        )}
       </div>
     </section>
   );

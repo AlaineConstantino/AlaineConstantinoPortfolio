@@ -58,10 +58,10 @@ export function ExperienceSection() {
           <div className="space-y-12">
             {timeline.map((item, index) => (
               <div key={index} className="relative flex flex-col md:flex-row items-start md:items-center">
-                <div className={`absolute left-0 md:left-1/2 transform md:-translate-x-1/2 w-8 h-8 bg-gradient-to-r ${item.gradient} rounded-full border-4 border-white dark:border-gray-900 shadow-lg`}></div>
+                <div className={`absolute left-0 md:left-1/2 transform md:-translate-x-1/2 w-8 h-8 bg-gradient-to-r ${item.gradient} rounded-full border-4 border-white dark:border-gray-900 shadow-lg animate-bounce-in`} style={{ animationDelay: `${index * 300}ms` }}></div>
                 
-                <div className={`ml-12 md:ml-0 ${index % 2 === 0 ? 'md:w-1/2 md:pr-8 md:text-right' : 'md:w-1/2 md:pl-8'}`}>
-                  <Card className="bg-white dark:bg-gray-800 shadow-lg border border-gray-200 dark:border-gray-700 hover:shadow-xl transition-shadow">
+                <div className={`ml-12 md:ml-0 ${index % 2 === 0 ? 'md:w-1/2 md:pr-8 md:text-right animate-slide-in-left' : 'md:w-1/2 md:pl-8 animate-slide-in-right'}`} style={{ animationDelay: `${index * 300 + 150}ms` }}>
+                  <Card className="bg-white dark:bg-gray-800 shadow-lg border border-gray-200 dark:border-gray-700 hover:shadow-2xl hover:scale-105 transition-all duration-500 transform">
                     <CardContent className="p-6">
                       <Badge className={`text-sm font-semibold text-${item.color}-600 dark:text-${item.color}-400 bg-${item.color}-100 dark:bg-${item.color}-900/50 mb-3`}>
                         {item.period}
