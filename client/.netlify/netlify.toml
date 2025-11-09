@@ -1,0 +1,28 @@
+plugins = []
+headers = []
+redirects = []
+
+[functions]
+
+[functions."*"]
+
+[build]
+publish = "C:\\Users\\Admin\\Downloads\\ImageGalleryShowcase\\ImageGalleryShowcase\\client\\dist\\client"
+publishOrigin = "ui"
+commandOrigin = "ui"
+base = "C:\\Users\\Admin\\Downloads\\ImageGalleryShowcase\\ImageGalleryShowcase\\client"
+command = "remix vite:build"
+
+[build.environment]
+
+[build.processing]
+
+[build.processing.css]
+
+[build.processing.html]
+
+[build.processing.images]
+
+[build.processing.js]
+
+[build.services]
