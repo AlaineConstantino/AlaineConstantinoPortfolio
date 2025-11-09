@@ -1,15 +1,28 @@
-import type { Express } from "express";
-import { createServer, type Server } from "http";
+import { Express } from "express";
 import { storage } from "./storage";
 
-export async function registerRoutes(app: Express): Promise<Server> {
-  // put application routes here
-  // prefix all routes with /api
+export function registerRoutes(app: Express) {
+  app.get("/api/images", async (req, res) => {
+    const images = await storage.getAllImages();
+    res.json(images);
+  });
 
-  // use storage to perform CRUD operations on the storage interface
-  // e.g. storage.insertUser(user) or storage.getUserByUsername(username)
+  app.post("/api/images", async (req, res) => {
+    const { title, url } = req.body;
+    if (!title || !url) {
+      return res.status(400).json({ error: "Title and URL are required" });
+    }
+    const image = await storage.insertImage({ title, url });
+    res.status(201).json(image);
+  });
 
-  const httpServer = createServer(app);
-
-  return httpServer;
+  app.delete("/api/images/:id", async (req, res) => {
+    const id = parseInt(req.params.id);
+    const success = await storage.deleteImageById(id);
+    if (success) {
+      res.status(204).end();
+    } else {
+      res.status(404).json({ error: "Image not found" });
+    }
+  });
 }

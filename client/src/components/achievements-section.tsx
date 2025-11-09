@@ -1,24 +1,44 @@
 import { Card, CardContent } from "@/components/ui/card";
-import { GraduationCap, School, Baby } from "lucide-react";
+import { GraduationCap, School, Baby, Crown } from "lucide-react";
 
 const academicRecords = [
   {
-    level: "Senior High School",
-    institution: "Philippine Women's University",
+    level: "University",
+    institution: "University of Santo Tomas (2025-2026)",
     icon: GraduationCap,
     color: "purple",
     achievements: [
-      "With High Honor",
-      "Best in Research", 
-      "Best in Academic & Professional Purposes",
-      "Animation Leadership Awardee"
+      "BS Information Technology",
+      "Project Manager for Software Engineering 1 & 2 and Capstone 1 & 2",
+      "Iskolar ng Laguna Scholarship Grantee (2024-Present)",
+      "Focused on software documentation, front-end development, and project coordination",
+      "Coursework: Web Development, Software Engineering, Database Systems, Systems Analysis"
     ]
   },
   {
-    level: "High School", 
-    institution: "Liceo De Bay (2020)",
+    level: "Senior High School",
+    institution: "Philippine Women's University (2021)",
     icon: School,
     color: "pink",
+    achievements: [
+      "With High Honors",
+      "Best in Research",
+      "Best in Work Immersion",
+      "Best in Animation",
+      "Best in Academic and Professional Purposes",
+      "Best in Contemporary Philippine Arts",
+      "Best in Understanding Culture",
+      "Best in Physical Education",
+      "Best in Introduction to Philosophy",
+      "Leadership Awardee",
+      "President, TVL ICT Strand (Grades 11 & 12)"
+    ]
+  },
+  {
+    level: "High School",
+    institution: "Liceo De Bay (2020)",
+    icon: School,
+    color: "blue",
     achievements: [
       "Academic Achiever",
       "Service Awardee",
@@ -27,14 +47,43 @@ const academicRecords = [
   },
   {
     level: "Elementary",
-    institution: "Bay Central Elementary (2016)", 
+    institution: "Bay Central Elementary (2016)",
     icon: Baby,
-    color: "blue",
+    color: "green",
     achievements: [
       "With Honors",
-      "Girl Scout of the Year", 
-      "Best in Leader",
+      "Girl Scout of the Year",
+      "Best in Leadership",
       "Drum and Lyre Awardee"
+    ]
+  },
+  {
+    level: "Scholarships & Awards",
+    institution: "Academic & Provincial Recognition",
+    icon: Crown,
+    color: "gold",
+    achievements: [
+      "Iskolar ng Laguna — Scholarship Grantee (2024-Present)",
+      "With High Honors — Philippine Women's University CDCEC Sta. Cruz Laguna",
+      "Best in Research, Animation, Work Immersion, and Leadership — PWU CDCEC Sta. Cruz Laguna",
+      "Academic Achiever & Service Awardee — Liceo De Bay",
+      "Girl Scout of the Year, Drum & Lyre Awardee, Best in Leadership — Bay Central Elementary",
+      "Top Pupil, Best in English & Filipino — St. James Academy Prep"
+    ]
+  },
+  {
+    level: "Leadership & Activities",
+    institution: "UST & Academic Organizations",
+    icon: Crown,
+    color: "purple",
+    achievements: [
+      "Executive Associate to the Director of Marketing & Sponsorship (2024-Present)",
+      "Director for Marketing & Sponsorship – CATS Talk Season 4 (2024)",
+      "Marketing & Sponsorship Coordinator (2021-2025)",
+      "Team Head — Socio-Cultural and Marketing Committee, UST SITE-CICS (2022-2023)",
+      "Block Secretary (1st & 2nd Year), Block President (3rd & 4th Year)",
+      "Member, Marketing & Sponsorship Division, TOMCAT UST (2021-Present)",
+      "Member, UST CICS Community Singing (2022-2023)"
     ]
   }
 ];
@@ -46,7 +95,7 @@ export function AchievementsSection() {
         <div className="text-center mb-16">
           <h2 className="text-4xl lg:text-5xl font-bold mb-6">
             <span className="gradient-text">
-              Academic Excellence Record
+              Achievements & Leadership
             </span>
           </h2>
           <p className="text-xl text-gray-600 dark:text-gray-300">
@@ -54,7 +103,7 @@ export function AchievementsSection() {
           </p>
         </div>
         
-        <div className="grid lg:grid-cols-3 gap-8">
+        <div className="grid lg:grid-cols-2 xl:grid-cols-3 gap-8">
           {academicRecords.map((record, index) => (
             <Card
               key={index}

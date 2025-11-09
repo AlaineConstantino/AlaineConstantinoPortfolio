@@ -87,8 +87,10 @@ export function ContactSection() {
             Start the Conversation
           </Button>
           <p className="text-sm text-purple-100 mt-4">
-            Academic: alaineniole.constantino.cics@ust.edu.ph<br/>
-            Alternative Phone: 09611722841
+            Academic: alainenicole.constantino.cics@ust.edu.ph<br/>
+            Personal: alaineconstantino@gmail.com<br/>
+            Phone: 09307720889 / 09611722841<br/>
+            Address: Purok 6 San Antonio, Bay Laguna, 4033
           </p>
         </div>
       </div>

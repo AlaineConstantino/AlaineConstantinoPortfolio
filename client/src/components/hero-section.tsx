@@ -1,11 +1,33 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Download, Handshake } from "lucide-react";
+import { Download, Handshake, Sparkles, Zap, Star } from "lucide-react";
 import { StatisticsModal } from "@/components/statistics-modal";
 
 export function HeroSection() {
   const [modalType, setModalType] = useState<"projects" | "organizations" | "leadership" | "experience" | null>(null);
+  const [currentTitle, setCurrentTitle] = useState(0);
+  const [isTyping, setIsTyping] = useState(true);
+
+  const titles = [
+    "Project Manager",
+    "Marketing Strategist",
+    "Web Developer",
+    "TOMCAT Executive Associate",
+    "IT Student Leader"
+  ];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setIsTyping(false);
+      setTimeout(() => {
+        setCurrentTitle((prev) => (prev + 1) % titles.length);
+        setIsTyping(true);
+      }, 500);
+    }, 3000);
+
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <section className="pt-16 min-h-screen gradient-bg relative overflow-hidden">
@@ -33,23 +55,35 @@ export function HeroSection() {
                 <span className="text-gray-900 dark:text-white">D. Constantino</span>
               </h1>
               <div className="mt-6 space-y-2 text-xl text-gray-600 dark:text-gray-300">
-                <p className="font-medium">Project Manager & Marketing Strategist</p>
-                <p className="font-medium">Web Developer & Research Expert</p>
+                <div className="flex items-center gap-2">
+                  <Sparkles className="w-5 h-5 text-purple-500" />
+                  <p className="font-medium">
+                    <span className={`inline-block transition-all duration-500 ${isTyping ? 'opacity-100' : 'opacity-0'}`}>
+                      {titles[currentTitle]}
+                    </span>
+                    <span className={`ml-1 text-purple-600 dark:text-purple-400 ${isTyping ? 'animate-pulse' : ''}`}>|</span>
+                  </p>
+                </div>
+                <p className="font-medium">Marketing Strategist & Web Development Specialist</p>
                 <p className="text-lg text-purple-600 dark:text-purple-400 font-semibold">
-                  Ready for IT Industry & Marketing Opportunities
+                  BS Information Technology Student | TOMCAT Executive Associate
+                </p>
+                <p className="text-base text-gray-500 dark:text-gray-400">
+                  Focused on software documentation, front-end development, and project coordination
                 </p>
               </div>
             </div>
             
             {/* Action Buttons */}
             <div className="flex flex-col sm:flex-row gap-4">
-              <Button 
-                size="lg"
-                className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200"
+              <a
+                href="/Constantino_AlaineNicole_Resume.pdf"
+                download="Alaine_Nicole_Constantino_Resume.pdf"
+                className="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200 h-11 px-8 py-2"
               >
                 <Download className="mr-2 h-4 w-4" />
                 Download Resume
-              </Button>
+              </a>
               <Button 
                 variant="outline" 
                 size="lg"
@@ -60,39 +94,57 @@ export function HeroSection() {
               </Button>
             </div>
             
-            {/* Statistics */}
+            {/* Interactive Statistics */}
             <div className="grid grid-cols-3 gap-6 pt-8">
-              <div 
-                className="text-center cursor-pointer group transform hover:scale-110 transition-all duration-300"
+              <div
+                className="text-center cursor-pointer group transform hover:scale-110 transition-all duration-300 relative"
                 onClick={() => setModalType("organizations")}
               >
-                <div className="text-3xl lg:text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent group-hover:from-blue-500 group-hover:to-purple-500 transition-all duration-300">
+                <div className="absolute -top-2 -right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <Star className="w-4 h-4 text-yellow-400 animate-spin" />
+                </div>
+                <div className="text-3xl lg:text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent group-hover:from-blue-500 group-hover:to-purple-500 transition-all duration-300 group-hover:animate-pulse">
                   15+
                 </div>
                 <div className="text-sm text-gray-600 dark:text-gray-400 font-medium group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
                   Organizations
                 </div>
+                <div className="mt-1 opacity-0 group-hover:opacity-100 transition-opacity text-xs text-purple-500">
+                  Click to explore
+                </div>
               </div>
-              <div 
-                className="text-center cursor-pointer group transform hover:scale-110 transition-all duration-300"
+              <div
+                className="text-center cursor-pointer group transform hover:scale-110 transition-all duration-300 relative"
                 onClick={() => setModalType("projects")}
               >
-                <div className="text-3xl lg:text-4xl font-bold bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent group-hover:from-pink-500 group-hover:to-purple-500 transition-all duration-300">
+                <div className="absolute -top-2 -right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <Zap className="w-4 h-4 text-yellow-400 animate-bounce" />
+                </div>
+                <div className="text-3xl lg:text-4xl font-bold bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent group-hover:from-pink-500 group-hover:to-purple-500 transition-all duration-300 group-hover:animate-pulse">
                   20+
                 </div>
                 <div className="text-sm text-gray-600 dark:text-gray-400 font-medium group-hover:text-pink-600 dark:group-hover:text-pink-400 transition-colors">
                   Projects & Awards
                 </div>
+                <div className="mt-1 opacity-0 group-hover:opacity-100 transition-opacity text-xs text-pink-500">
+                  Click to explore
+                </div>
               </div>
-              <div 
-                className="text-center cursor-pointer group transform hover:scale-110 transition-all duration-300"
+              <div
+                className="text-center cursor-pointer group transform hover:scale-110 transition-all duration-300 relative"
                 onClick={() => setModalType("experience")}
               >
-                <div className="text-3xl lg:text-4xl font-bold bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent group-hover:from-purple-500 group-hover:to-indigo-500 transition-all duration-300">
+                <div className="absolute -top-2 -right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <Sparkles className="w-4 h-4 text-yellow-400 animate-pulse" />
+                </div>
+                <div className="text-3xl lg:text-4xl font-bold bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent group-hover:from-purple-500 group-hover:to-indigo-500 transition-all duration-300 group-hover:animate-pulse">
                   4
                 </div>
                 <div className="text-sm text-gray-600 dark:text-gray-400 font-medium group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
                   Years PM Experience
+                </div>
+                <div className="mt-1 opacity-0 group-hover:opacity-100 transition-opacity text-xs text-indigo-500">
+                  Click to explore
                 </div>
               </div>
             </div>
